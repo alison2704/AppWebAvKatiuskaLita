@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head><title>Chat Socket.IO</title></head>
+<body>
+  <h1>Chat Socket.IO</h1>
+  Usuario: <input id="username" value="Anónimo">
+
+  <div id="mensajes"></div>
+
+  <input id="text" placeholder="Escribe tu mensaje..." autocomplete="off">
+  <button id="enviar">Enviar</button>
+  <div id="estado"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const estado = document.getElementById('estado');
+
+    socket.on('connect', () => {
+      estado.textContent = 'Conectado';
+      estado.style.color = 'green';
+    });
+
+    socket.on('disconnect', () => {
+      estado.textContent = 'Desconectado';
+      estado.style.color = 'red';
+    });
+
+    socket.on('mensaje', (m) => {
+      const div = document.createElement('div');
+      div.textContent = `${m.username}: ${m.text} (${new Date(m.timestamp).toLocaleTimeString()})`;
+      document.getElementById('mensajes').appendChild(div);
+    });
+
+    document.getElementById('enviar').onclick = () => {
+      const username = document.getElementById('username').value;
+      const input = document.getElementById('text');
+      socket.emit('mensaje', { username, text: input.value });
+      input.value = '';
+    };
+  </script>
+</body>
+</html>
+
+    

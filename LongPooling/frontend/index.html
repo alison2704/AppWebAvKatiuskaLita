@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Escuchando eventos del servidor...</h1>
+  <div id="eventos"></div>
+  <script>
+    function recibirEventos() {
+      fetch('http://localhost:3000/events')
+        .then(response => response.json())
+        .then(data => {
+          const eventosDiv = document.getElementById('eventos');
+          eventosDiv.innerHTML += `<p>${data.timestamp} - ${data.message}</p>`;
+          recibirEventos(); // Volver a escuchar
+        })
+        .catch(err => {
+          console.error('Error en long polling:', err);
+          setTimeout(recibirEventos, 5000); // Reintentar tras error
+        });
+    }
+    recibirEventos(); // Iniciar la escucha
+  </script>
+</body>
+</html>

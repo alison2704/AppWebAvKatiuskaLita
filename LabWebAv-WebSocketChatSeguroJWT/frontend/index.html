@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EPN FIS Chat </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="chat">
+      <div class="column" id="loginForm">
+        <span id="connectionStatus" class="status-disconnected">Estado: Desconectado</span>
+        <span id="errorMessage"></span>
+    <form class="auth-form">
+      <input type="text" id="username" placeholder="Username" autocomplete="username"/>
+      <input type="password" id="password" placeholder="Password" autocomplete="current-password"/>
+            <input type="button" id="login" value="Login" onclick="getJwtAuth()"/>
+        </form>   
+        <hr />
+    <form class="message-form">
+          <label for="messageContent">Message: </label>
+          <textarea id="messageContent"></textarea>
+          <input type="button" id="send" value="Send" onclick="sendWsMessage()"/>
+      </form>
+  </div>
+<hr />
+  <div class="column" id="messages"></div>
+    </section>
+    <script src="script.js"></script>
+    </body>
+</html>
+
+
