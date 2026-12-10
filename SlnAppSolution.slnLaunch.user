@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "WebApiPoliMusicRestXMLV4\\WebApiPoliMusicRestXMLV4.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "WebServicePoliMusicV4\\WebServicePoliMusicV4.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "WebAppPoliMusicV4\\WebAppPoliMusicV4.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
